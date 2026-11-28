@@ -1,0 +1,77 @@
+{
+  "nombre": "Davivienda 1p",
+  "doc_type": "cuenta_bancaria",
+  "version_perfil": 1,
+  "identificacion": {
+    "textos": [
+      "DAVIVIENDA"
+    ]
+  },
+  "base_referencia": {
+    "page_width": 1870,
+    "page_height": 2420
+  },
+  "configuracion_fecha": {
+    "modo": "por_fila",
+    "campo_origen": "fecha",
+    "formatos_aceptados": [
+      "%d/%m/%Y",
+      "%d/%m/%y",
+      "%d/%m"
+    ]
+  },
+  "pages": {
+    "0": {
+      "table_rects": [
+        [
+          90,
+          1135,
+          1850,
+          2190
+        ]
+      ],
+      "columns": {
+        "fecha": [
+          [
+            90,
+            1135,
+            235,
+            2190
+          ]
+        ],
+        "descripcion": [
+          [
+            235,
+            1135,
+            820,
+            2190
+          ]
+        ],
+        "referencia": [
+          [
+            1040,
+            1135,
+            1250,
+            2190
+          ]
+        ],
+        "valor_firmado": [
+          [
+            1250,
+            1135,
+            1515,
+            2190
+          ]
+        ],
+        "saldo": [
+          [
+            1515,
+            1135,
+            1850,
+            2190
+          ]
+        ]
+      }
+    }
+  }
+}

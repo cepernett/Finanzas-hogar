@@ -1,0 +1,3 @@
+# Prompt completo para crear perfiles
+
+Analiza todas las páginas del documento y genera un único JSON válido para Finanzas Familiares. Incluye nombre, doc_type, version_perfil entera, identificacion.textos, base_referencia, configuracion_fecha y pages. Cada página debe declarar table_rects y columns con coordenadas [x0,y0,x1,y1]. No inventes campos. Identifica si la fecha viene por fila, por documento, por periodo o por corte. Verifica que las coordenadas estén dentro de las dimensiones de referencia, que las columnas no intercambien significado y que todas las páginas relevantes estén incluidas. Devuelve únicamente el JSON y después una lista breve de campos que no pudieron identificarse con certeza.

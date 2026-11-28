@@ -1,0 +1,69 @@
+{
+  "nombre": "RappiCard",
+  "doc_type": "tarjeta_credito",
+  "version_perfil": 1,
+  "identificacion": {
+    "textos": [
+      "RAPPICARD"
+    ]
+  },
+  "base_referencia": {
+    "page_width": 1819,
+    "page_height": 2573
+  },
+  "configuracion_fecha": {
+    "modo": "por_fila",
+    "campo_origen": "fecha",
+    "formatos_aceptados": [
+      "%d/%m/%Y",
+      "%d/%m/%y",
+      "%d/%m"
+    ]
+  },
+  "pages": {
+    "1": {
+      "table_rects": [
+        [
+          135,
+          245,
+          1680,
+          1565
+        ]
+      ],
+      "columns": {
+        "fecha": [
+          [
+            250,
+            245,
+            390,
+            1565
+          ]
+        ],
+        "concepto": [
+          [
+            390,
+            245,
+            745,
+            1565
+          ]
+        ],
+        "valor_transaccion": [
+          [
+            745,
+            245,
+            920,
+            1565
+          ]
+        ],
+        "cuotas": [
+          [
+            1130,
+            245,
+            1300,
+            1565
+          ]
+        ]
+      }
+    }
+  }
+}

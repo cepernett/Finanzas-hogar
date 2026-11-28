@@ -1,0 +1,22 @@
+{
+  "archivos_eliminados": [],
+  "archivos_agregados": [],
+  "archivos_modificados": [
+    "services/database.py",
+    "tests/test_balance_reconciliation.py",
+    "tests/test_same_day_order.py",
+    "docs/NOTAS_VERSION.md"
+  ],
+  "funciones_eliminadas": {},
+  "regresion_critica": false,
+  "causa_raiz": "El administrador de contexto nativo de sqlite3 hacía commit/rollback, pero no cerraba la conexión; Windows mantenía test.db bloqueado.",
+  "correccion": "Administrador central que confirma, revierte y cierra conexiones explícitamente, más protección secundaria de limpieza en pruebas.",
+  "pruebas": {
+    "compilacion_python": "OK",
+    "regresion_general": "OK",
+    "cierre_conexiones_sqlite": "OK",
+    "balance_reconciliation": "OK",
+    "same_day_order": "OK",
+    "reset_backup_restore": "OK"
+  }
+}

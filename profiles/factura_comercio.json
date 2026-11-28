@@ -1,0 +1,65 @@
+{
+  "nombre": "Factura comercio",
+  "doc_type": "factura_restaurante",
+  "version_perfil": 1,
+  "identificacion": {
+    "textos": [
+      "SUBTOTAL",
+      "TOTAL"
+    ]
+  },
+  "base_referencia": {
+    "page_width": 1000,
+    "page_height": 1600
+  },
+  "configuracion_fecha": {
+    "modo": "fecha_documento",
+    "campo_origen": "fecha_factura"
+  },
+  "pages": {
+    "0": {
+      "table_rects": [
+        [
+          140,
+          430,
+          860,
+          1150
+        ]
+      ],
+      "columns": {
+        "cantidad": [
+          [
+            140,
+            430,
+            250,
+            1150
+          ]
+        ],
+        "producto": [
+          [
+            220,
+            430,
+            650,
+            1150
+          ]
+        ],
+        "precio_unitario": [
+          [
+            250,
+            430,
+            430,
+            1150
+          ]
+        ],
+        "valor_total": [
+          [
+            650,
+            430,
+            860,
+            1150
+          ]
+        ]
+      }
+    }
+  }
+}

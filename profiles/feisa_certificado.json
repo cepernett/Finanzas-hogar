@@ -1,0 +1,49 @@
+{
+  "nombre": "FEISA certificado",
+  "doc_type": "inversion",
+  "version_perfil": 1,
+  "identificacion": {
+    "textos": [
+      "FEISA",
+      "CERTIFICADO"
+    ]
+  },
+  "base_referencia": {
+    "page_width": 1870,
+    "page_height": 2420
+  },
+  "configuracion_fecha": {
+    "modo": "fecha_corte",
+    "campo_origen": "fecha_corte"
+  },
+  "pages": {
+    "0": {
+      "table_rects": [
+        [
+          170,
+          370,
+          1710,
+          690
+        ]
+      ],
+      "columns": {
+        "producto_inversion": [
+          [
+            170,
+            370,
+            1260,
+            690
+          ]
+        ],
+        "saldo_nuevo": [
+          [
+            1260,
+            370,
+            1710,
+            690
+          ]
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "nombre": "XM colilla",
+  "doc_type": "colilla_pago",
+  "version_perfil": 1,
+  "identificacion": {
+    "textos": [
+      "COMPROBANTE DE PAGO"
+    ]
+  },
+  "base_referencia": {
+    "page_width": 2420,
+    "page_height": 1870
+  },
+  "configuracion_fecha": {
+    "modo": "periodo_documento",
+    "campo_origen": "periodo"
+  },
+  "pages": {
+    "0": {
+      "table_rects": [
+        [
+          55,
+          490,
+          2320,
+          790
+        ]
+      ],
+      "columns": {
+        "concepto_devengo": [
+          [
+            55,
+            500,
+            540,
+            680
+          ]
+        ],
+        "valor_devengo": [
+          [
+            660,
+            500,
+            805,
+            680
+          ]
+        ],
+        "concepto_deduccion": [
+          [
+            810,
+            500,
+            1270,
+            680
+          ]
+        ],
+        "valor_deduccion": [
+          [
+            1390,
+            500,
+            1530,
+            680
+          ]
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "nombre": "Dafuturo",
+  "doc_type": "inversion",
+  "version_perfil": 1,
+  "identificacion": {
+    "textos": [
+      "DAFUTURO"
+    ]
+  },
+  "base_referencia": {
+    "page_width": 1870,
+    "page_height": 2420
+  },
+  "configuracion_fecha": {
+    "modo": "fecha_corte",
+    "campo_origen": "fecha_corte"
+  },
+  "pages": {
+    "0": {
+      "table_rects": [
+        [
+          130,
+          995,
+          1780,
+          1095
+        ]
+      ],
+      "columns": {
+        "saldo_anterior": [
+          [
+            130,
+            995,
+            430,
+            1095
+          ]
+        ],
+        "aportes": [
+          [
+            430,
+            995,
+            650,
+            1095
+          ]
+        ],
+        "rendimiento": [
+          [
+            840,
+            995,
+            1085,
+            1095
+          ]
+        ],
+        "saldo_nuevo": [
+          [
+            1350,
+            995,
+            1780,
+            1095
+          ]
+        ]
+      }
+    }
+  }
+}
