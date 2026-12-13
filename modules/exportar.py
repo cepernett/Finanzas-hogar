@@ -13,6 +13,6 @@ def render():
             st.error(f'No fue posible generar el informe: {exc}')
     template=DOCS/'Plantilla_Exportacion_Finanzas_Familiares.xlsx';example=DOCS/'Ejemplo_Exportacion_Finanzas_Familiares_Datos_Simulados.xlsx'
     if template.exists():st.download_button('Descargar plantilla de exportación',template.read_bytes(),file_name=template.name)
-    else:st.info('La plantilla estática no está incluida. Puede generar el informe actualizado con el botón superior.')
+    else:st.caption('Plantilla opcional no disponible; genere el informe actualizado arriba.')
     if example.exists():st.download_button('Descargar ejemplo con datos simulados',example.read_bytes(),file_name=example.name)
-    else:st.info('El ejemplo estático no está incluido. La exportación dinámica continúa disponible.')
+    else:st.caption('Ejemplo opcional no disponible; la exportación dinámica funciona sin él.')
