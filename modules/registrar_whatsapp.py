@@ -2,10 +2,11 @@ import streamlit as st
 from services.whatsapp_service import parse_simple
 from services.purchase_service import parse as parse_purchase, save as save_purchase
 from services.prompt_service import invoice_prompt
+from services.prompt_whatsapp_context import build_prompt
 from config.app_config import DOCS
 
 def render():
-    tabs=st.tabs(['Movimientos simples','Compras detalladas','Prompt factura'])
+    tabs=st.tabs(['Movimientos simples','Compras detalladas','Prompt factura','Prompt movimientos'])
     with tabs[0]:
         st.code('#GASTO | #INGRESO | #TRANSFERENCIA | #REEMBOLSO | #INGRESO_ESPERADO | #GASTO_ESPERADO')
         text=st.text_area('Pegue movimientos',key='simple_text')
@@ -32,3 +33,9 @@ def render():
         prompt=invoice_prompt(template)
         st.text_area('Prompt para IA de WhatsApp',prompt,height=520)
         st.download_button('Descargar prompt',prompt,'PROMPT_FACTURA_COMPRA.md')
+
+    with tabs[3]:
+        prompt_mov=build_prompt()
+        st.text_area('Prompt personalizado para movimientos',prompt_mov,height=480)
+        st.download_button('Descargar prompt de movimientos',prompt_mov,'PROMPT_MOVIMIENTOS_FAMILIARES.txt')
+        st.info('Este prompt ayuda a estructurar movimientos. No guarda datos automáticamente.')
