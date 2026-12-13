@@ -11,5 +11,6 @@ if not exist "%ENV_PY%" (
     exit /b
 )
 start "" cmd /c "timeout /t 3 /nobreak >nul & start http://127.0.0.1:8501"
-"%ENV_PY%" -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501 --browser.gatherUsageStats false
+"%ENV_PY%" -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501 --server.headless true --browser.gatherUsageStats false
 if errorlevel 1 pause
+

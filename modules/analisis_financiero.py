@@ -14,6 +14,19 @@ def editable_table(table, data, key, label='Guardar cambios'):
     return edited
 
 
+def account_balances_for_chart(accounts):
+    """BUG-001: normaliza saldos mixtos y entrega formato largo a Plotly."""
+    required = ["nombre", "saldo_inicial", "saldo_calculado"]
+    if accounts is None or accounts.empty or any(col not in accounts.columns for col in required):
+        return pd.DataFrame(columns=["nombre", "tipo_saldo", "valor"])
+    clean = accounts[required].copy()
+    clean["nombre"] = clean["nombre"].fillna("Cuenta sin nombre").astype(str)
+    for column in ["saldo_inicial", "saldo_calculado"]:
+        clean[column] = pd.to_numeric(clean[column], errors="coerce").fillna(0.0).astype("float64")
+    return clean.melt(id_vars="nombre", value_vars=["saldo_inicial", "saldo_calculado"],
+                      var_name="tipo_saldo", value_name="valor")
+
+
 def render():
     movements = read('movimientos')
     investments = read('inversiones')
@@ -54,7 +67,13 @@ def render():
     with tabs[1]:
         a,b=st.columns(2)
         with a:
-            if not accounts.empty: st.plotly_chart(px.bar(accounts,x='nombre',y=['saldo_inicial','saldo_calculado'],barmode='group',title='Saldo inicial vs. calculado'),use_container_width=True)
+            account_chart = account_balances_for_chart(accounts)
+            if not account_chart.empty:
+                st.plotly_chart(px.bar(
+                    account_chart, x='nombre', y='valor', color='tipo_saldo',
+                    barmode='group', title='Saldo inicial vs. calculado',
+                    labels={'nombre':'Cuenta','valor':'Saldo','tipo_saldo':'Tipo de saldo'}
+                ), use_container_width=True)
             else: st.info('Registre cuentas y saldos.')
         with b:
             if not assets.empty: st.plotly_chart(px.bar(assets.groupby('destino',as_index=False).valor.sum(),x='destino',y='valor',title='Activos por destino'),use_container_width=True)
@@ -102,3 +121,4 @@ def render():
         with b:
             if not purchases.empty: st.plotly_chart(px.bar(purchases.groupby('estado',as_index=False).total_factura.sum(),x='estado',y='total_factura',title='Compras por estado'),use_container_width=True)
         editable_table('movimientos', movements, 'analysis_pending_movements')
+
