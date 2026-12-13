@@ -1,0 +1,58 @@
+﻿# ============================================================
+# HU-011 - Archivos locales, sensibles o generados
+# ============================================================
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+ENV/
+
+# Ruta local del ambiente seleccionado
+.runtime_env_path.txt
+
+# Archivos generados por Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Variables y secretos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Bases de datos y copias locales
+database/*.db
+database/*.db-*
+backups/
+*.sqlite
+*.sqlite3
+
+# Documentos cargados y temporales
+uploads/
+processed_documents/
+temp/
+tmp/
+
+# Informes consolidados generados
+PROYECTO_COMPLETO_ANALISIS_*.txt
+
+# Editores y sistema operativo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Registros de ejecución
+*.log
+
+# Resultados locales de pruebas
+resultado_pruebas_*.txt
