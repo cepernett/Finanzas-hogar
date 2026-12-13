@@ -83,15 +83,6 @@ if errorlevel 1 (
     exit /b 1
 )
 
-"!ENV_PY!" tests\test_regression.py || (pause & exit /b 1)
-"!ENV_PY!" tests\test_document_approval.py || (pause & exit /b 1)
-"!ENV_PY!" tests\test_requested_corrections.py || (pause & exit /b 1)
-"!ENV_PY!" tests\test_budget_upload_regression.py || (pause & exit /b 1)
-"!ENV_PY!" tests\test_full_evolution.py || (pause & exit /b 1)
-"!ENV_PY!" tests\test_form_import_duplicates.py || (pause & exit /b 1)
-"!ENV_PY!" tests\test_financial_table_types.py || (pause & exit /b 1)
-"!ENV_PY!" tests\test_form_real_workbook.py || (pause & exit /b 1)
-"!ENV_PY!" tests\test_reset_service.py || (pause & exit /b 1)
-"!ENV_PY!" tests\test_balance_reconciliation.py || (pause & exit /b 1)
-"!ENV_PY!" tests\test_same_day_order.py || (pause & exit /b 1)
+set "FHL_PYTHON=!ENV_PY!"
+call EJECUTAR_PRUEBAS_FHL.bat || (pause & exit /b 1)
 call INICIAR_APLICACION.bat
