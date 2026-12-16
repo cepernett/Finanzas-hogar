@@ -1,0 +1,46 @@
+FINANZAS FAMILIARES - HU-017 V4 - PAQUETE AUTONOMO DE VALIDACION
+
+INSTALACION
+1. Cierre la V4 anterior.
+2. Extraiga este ZIP en Descargas, fuera de Finanzas_Familiares. Si ya existe FHL_V4_Web, renombre esa carpeta como respaldo antes de extraer.
+3. Ejecute INICIAR_V4.bat. Se creara demo_temporal.db, que contiene exclusivamente datos ficticios.
+4. Para ejecutar pruebas automatizadas: PRUEBAS_V4.bat.
+
+VALIDACIONES
+- Presupuesto ideal: una tabla de conceptos editable, con campo propietario y guardado multicelda.
+- Proyeccion e ingresos/gastos esperados: presupuestos y eventos ficticios para observar tablas y graficas.
+- Recurrentes: reglas y eventos de Internet (100.000 frente a 108.000 COP, 8% de diferencia); la recomendacion automatica integral sigue pendiente.
+- Compras y precios: filtro por texto y mejor precio unitario marcado por producto en la tabla editable.
+- Centro de informacion: WhatsApp en vista previa, prompt con #SALDO y transferencias, PDF e imagen con visor original.
+- Perfiles: creacion y edicion de perfiles de demostracion y vista previa textual. Las areas graficas de extraccion aun no estan implementadas.
+
+SEGURIDAD
+- No se modifica finanzas.db ni GitHub.
+- La base ficticia se reinicia al abrir la aplicacion.
+- Interpretar WhatsApp NO registra movimientos en contabilidad: 0 consolidados.
+- La carga PDF no consolida movimientos y la contraseña no se almacena.
+- Excel, OCR, areas graficas de perfiles, consolidacion financiera y migracion estable siguen pendientes.
+- Los graficos heredados del HTML V4 incluyen calculos ilustrativos; no los use para decisiones financieras.
+
+ESTADO: CANDIDATO DE PRUEBA, HU-017 ABIERTA. No representa la version integral aprobada.
+
+CAMBIOS DE ESTA REVISION
+- Inversiones: filtro de texto en la tabla de productos.
+- Prompt de compras: conciliacion del subtotal, impuestos y propina con distribucion proporcional y ajuste de redondeo.
+- Presupuesto: tabla original sustituida por editor en la misma tarjeta; titular en datos ficticios.
+- Centro: un unico panel de recepcion; no se duplican las pestanas internas.
+
+LIMITACIONES AUN ABIERTAS
+- Las etiquetas de todas las barras no estan verificadas visualmente.
+- Los perfiles historicos de Streamlit no se han migrado; perfiles DEMO son independientes.
+- No se implementaron las plantillas Excel ni las zonas graficas de extraccion.
+- Los recurrentes tienen datos ficticios, pero la sugerencia del 5% no esta conectada al flujo de aprobacion.
+- WhatsApp se interpreta, NO se registra en contabilidad.
+- No se modifica finanzas.db ni GitHub. HU-017 no esta cerrada.
+
+REVISION ADICIONAL
+- Recurrentes: API calcula desviaciones superiores al 5% con Decimal; Internet 100.000 -> 108.000 genera sugerencia del 8%, sin actualizar presupuestos.
+- La validacion funcional en navegador sigue pendiente. Los perfiles historicos, Excel, zonas graficas y consolidacion real no estan integrados.
+
+CORRECCION DE REGRESION WINDOWS
+Se cierran explicitamente las conexiones SQLite al finalizar cada consulta y transaccion, evitando WinError 32 al borrar bases temporales. Se incluye una prueba de liberacion de archivo. Git publica solo rama WIP si las pruebas aprueban; main permanece intacta.

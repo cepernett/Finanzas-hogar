@@ -1,0 +1,11 @@
+FINANZAS FAMILIARES V4 - CENTRO DE INFORMACION (PRUEBAS)
+
+1. Extraiga FHL_V4_Web fuera del repositorio, en Descargas.
+2. Ejecute INICIAR_V4.bat.
+3. En Centro de información > Recepción, pegue texto de WhatsApp o seleccione PDF/TXT/CSV.
+4. Si el PDF solicita contraseña, ingrésela y vuelva a extraer. No se almacena.
+5. En Prompt WhatsApp consulte el prompt dinámico con catálogos ficticios.
+6. En Perfiles cree, edite, active y previsualice ejemplos de texto.
+
+LIMITES: Las operaciones son sobre DEMO, no sobre finanzas.db. El PDF se interpreta en memoria; no se consolida. La identificación del perfil usa coincidencia literal. No hay OCR de imágenes, extracción financiera avanzada ni perfiles reales migrados. No sustituye todavía el módulo Streamlit anterior.
+La edición multicelda existente se conserva.
